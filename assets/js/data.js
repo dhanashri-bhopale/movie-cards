@@ -1,0 +1,235 @@
+
+
+
+//https://image.tmdb.org/t/p/{size}{path}
+
+const movies = [
+  {
+    id: 550,
+    title: "Fight Club",
+    overview: "An insomniac office worker and a soap salesman build a global organization to help vent male aggression.",
+    poster_path: "/a26cQPRhJPX6GbWfQbvZdrrp9j9.jpg",
+    backdrop_path: "/rr7E0NoGKxvbkb89eR1GwfoYjpA.jpg",
+    release_date: "1999-10-15",
+    vote_average: 8.4,
+    popularity: 82.5,
+    original_language: "en",
+    genre_ids: [18]
+  },
+  {
+    id: 299534,
+    title: "Avengers: Endgame",
+    overview: "The Avengers assemble once more in order to reverse Thanos' actions and restore balance to the universe.",
+    poster_path: "/or06FN3Dka5tukK1e9sl16pB3iy.jpg",
+    backdrop_path: "/ulzhLuWrPK07P1YkdWQLZnQh1JL.jpg",
+    release_date: "2019-04-26",
+    vote_average: 8.3,
+    popularity: 300.1,
+    original_language: "en",
+    genre_ids: [28, 12, 878]
+  },
+  {
+    id: 27205,
+    title: "Inception",
+    overview: "A thief who steals corporate secrets through dream-sharing technology is tasked with planting an idea.",
+    poster_path: "/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg",
+    backdrop_path: "/s3TBrRGB1iav7gFOCNx3H31MoES.jpg",
+    release_date: "2010-07-16",
+    vote_average: 8.7,
+    popularity: 220.7,
+    original_language: "en",
+    genre_ids: [28, 12, 878]
+  },
+  {
+    id: 155,
+    title: "The Dark Knight",
+    overview: "Batman faces the Joker, a criminal mastermind who plunges Gotham into chaos.",
+    poster_path: "/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    backdrop_path: "/hqkIcbrOHL86UncnHIsHVcVmzue.jpg",
+    release_date: "2008-07-18",
+    vote_average: 8.4,
+    popularity: 240.9,
+    original_language: "en",
+    genre_ids: [18, 28, 80]
+  },
+  {
+    id: 122,
+    title: "The Lord of the Rings: The Return of the King",
+    overview: "The final confrontation for Middle-earth begins as Frodo and Sam approach Mount Doom.",
+    poster_path: "/rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg",
+    backdrop_path: "/8BPZO0Bf8TeAy8znF43z8soK3ys.jpg",
+    release_date: "2003-12-17",
+    vote_average: 8.9,
+    popularity: 210.5,
+    original_language: "en",
+    genre_ids: [12, 14, 28]
+  },
+  {
+    id: 671,
+    title: "Harry Potter and the Philosopher's Stone",
+    overview: "An orphaned boy discovers he is a wizard and begins his magical education at Hogwarts.",
+    poster_path: "/wuMc08IPKEatf9rnMNXvIDxqP4W.jpg",
+    backdrop_path: "/hziiv14OpD73u9gAak4XDDfBKa2.jpg",
+    release_date: "2001-11-16",
+    vote_average: 7.9,
+    popularity: 130.2,
+    original_language: "en",
+    genre_ids: [12, 14, 10751]
+  },
+  {
+    id: 603,
+    title: "The Matrix",
+    overview: "A hacker discovers reality is a simulation and joins a rebellion against the machines.",
+    poster_path: "/f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+    backdrop_path: "/9TGHDvWrqKBzwDxDodHYXEmOE6J.jpg",
+    release_date: "1999-03-31",
+    vote_average: 8.2,
+    popularity: 160.4,
+    original_language: "en",
+    genre_ids: [28, 878]
+  },
+  {
+    id: 424,
+    title: "Schindler's List",
+    overview: "Oskar Schindler becomes an unlikely humanitarian in Nazi-occupied Poland.",
+    poster_path: "/sF1U4EUQS8YHUYjNl3pMGNIQyr0.jpg",
+    backdrop_path: "/cTNYRUTXkBgPH3wP3kmPUB5U6dA.jpg",
+    release_date: "1993-11-30",
+    vote_average: 8.6,
+    popularity: 95.7,
+    original_language: "en",
+    genre_ids: [18, 36, 10752]
+  },
+  {
+    id: 157336,
+    title: "Interstellar",
+    overview: "A team of explorers travel through a wormhole to save humanity.",
+    poster_path: "/gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    backdrop_path: "/rAiYTfKGqDCRIIqo664sY9XZIvQ.jpg",
+    release_date: "2014-11-05",
+    vote_average: 8.6,
+    popularity: 250.4,
+    original_language: "en",
+    genre_ids: [12, 18, 878]
+  },
+  {
+    id: 1891,
+    title: "The Empire Strikes Back",
+    overview: "Luke Skywalker trains with Yoda as the Empire hunts down the Rebel Alliance.",
+    poster_path: "/7BuH8itoSrLExs2YZSsM01Qk2no.jpg",
+    backdrop_path: "/amYkOxCwHiVTFKendcIW0rSrRlU.jpg",
+    release_date: "1980-05-21",
+    vote_average: 8.4,
+    popularity: 180.7,
+    original_language: "en",
+    genre_ids: [28, 12, 878]
+  },
+  {
+    id: 13,
+    title: "Forrest Gump",
+    overview: "The presidencies of Kennedy and Johnson, the Vietnam War, and more seen through the eyes of Forrest Gump.",
+    poster_path: "/arw2vcBveWOVZr6pxd9XTd1TdQa.jpg",
+    backdrop_path: "/6rPjZ5q8xQ1hXGx8q3Lw6ULoDq1.jpg",
+    release_date: "1994-07-06",
+    vote_average: 8.5,
+    popularity: 145.2,
+    original_language: "en",
+    genre_ids: [35, 18, 10749]
+  },
+  {
+    id: 238,
+    title: "The Godfather",
+    overview: "The aging patriarch of an organized crime dynasty transfers control to his reluctant son.",
+    poster_path: "/3bhkrj58Vtu7enYsRolD1fZdja1.jpg",
+    backdrop_path: "/rSPw7tgCH9c6NqICZef4kZjFOQ5.jpg",
+    release_date: "1972-03-14",
+    vote_average: 9.2,
+    popularity: 190.6,
+    original_language: "en",
+    genre_ids: [18, 80]
+  },
+  {
+    id: 680,
+    title: "Pulp Fiction",
+    overview: "The lives of two mob hitmen, a boxer, and others intertwine in tales of violence and redemption.",
+    poster_path: "/d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",
+    backdrop_path: "/suaEOtk1N1sgg2MTM7oZd2cfVp3.jpg",
+    release_date: "1994-09-10",
+    vote_average: 8.5,
+    popularity: 160.3,
+    original_language: "en",
+    genre_ids: [80, 53]
+  },
+  {
+    id: 497,
+    title: "The Green Mile",
+    overview: "A death row corrections officer witnesses supernatural events after meeting an inmate with a mysterious gift.",
+    poster_path: "/velWPhVMQeQKcxggNEU8YmIo52R.jpg",
+    backdrop_path: "/lvuoHCFzqEygWjqn5HZm17TIbo.jpg",
+    release_date: "1999-12-10",
+    vote_average: 8.5,
+    popularity: 120.4,
+    original_language: "en",
+    genre_ids: [18, 14, 80]
+  },
+  {
+    id: 680495,
+    title: "Babylon",
+    overview: "A tale of outsized ambition and outrageous excess in early Hollywood.",
+    poster_path: "/wjOHjWCUE0YzDiEzKv8AfqHj3ir.jpg",
+    backdrop_path: "/hziiv14OpD73u9gAak4XDDfBKa2.jpg",
+    release_date: "2022-12-23",
+    vote_average: 7.5,
+    popularity: 110.2,
+    original_language: "en",
+    genre_ids: [18, 35]
+  },
+  {
+    id: 603692,
+    title: "John Wick: Chapter 4",
+    overview: "John Wick uncovers a path to defeating the High Table. But before he can earn his freedom, Wick must face a new enemy.",
+    poster_path: "/vZloFAK7NmvMGKE7VkF5UHaz0I.jpg",
+    backdrop_path: "/r17jFHAemzcWPPtoO0UxjIX0xas.jpg",
+    release_date: "2023-03-24",
+    vote_average: 7.9,
+    popularity: 300.9,
+    original_language: "en",
+    genre_ids: [28, 53, 80]
+  },
+  {
+    id: 19995,
+    title: "Avatar",
+    overview: "A paraplegic Marine dispatched to the moon Pandora becomes torn between following orders and protecting an alien civilization.",
+    poster_path: "/jRXYjXNq0Cs2TcJjLkki24MLp7u.jpg",
+    backdrop_path: "/eBsq3pQ6y1YYh6cQYJsbgC9B8D9.jpg",
+    release_date: "2009-12-18",
+    vote_average: 7.6,
+    popularity: 280.3,
+    original_language: "en",
+    genre_ids: [28, 12, 14]
+  },
+  {
+    id: 569094,
+    title: "Spider-Man: Across the Spider-Verse",
+    overview: "After reuniting with Gwen Stacy, Brooklyn’s full-time, friendly neighborhood Spider-Man is catapulted across the Multiverse.",
+    poster_path: "/8Vt6mWEReuy4Of61Lnj5Xj704m8.jpg",
+    backdrop_path: "/5i6SjyDbDWqyun8klUuCxrlFbyw.jpg",
+    release_date: "2023-06-02",
+    vote_average: 8.4,
+    popularity: 350.1,
+    original_language: "en",
+    genre_ids: [16, 28, 12]
+  },
+  {
+    id: 603692,
+    title: "The Batman",
+    overview: "Batman ventures into Gotham City's underworld when a sadistic killer leaves behind a trail of cryptic clues.",
+    poster_path: "/74xTEgt7R36Fpooo50r9T25onhq.jpg",
+    backdrop_path: "/iQFcwSGbZXMkeyKrxbPnwnRo5fl.jpg",
+    release_date: "2022-03-04",
+    vote_average: 7.7,
+    popularity: 210.4,
+    original_language: "en",
+    genre_ids: [28, 80, 18]
+  }
+];

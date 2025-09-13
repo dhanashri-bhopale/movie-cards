@@ -1,0 +1,50 @@
+
+.card{
+	width :350px;
+}
+
+.movieCards{
+	height:450px;
+	width:350px;
+	overflow : hidden;
+	position : relative;
+}
+.movieCards img{
+	height : 100%;
+	width : 100%;
+}
+
+.movieCards .titleInfo {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background-color: burlywood;
+    width: 100%;
+    padding: 15px;
+}
+
+.movieCards .overview{
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    background-color: #ffffff99;
+    opacity: 0;
+	transform : scale(0.9);
+	transition : all 0.4s ease-in-out;
+	cursor:pointer;
+	padding: 20px;
+}
+
+.movieCards:is(:hover, :focus:, :active) .overview{
+	transform : scale(1);
+	opacity: 1;
+}
+
+.titleInfo h3 {
+    height: 40px;
+    margin: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
